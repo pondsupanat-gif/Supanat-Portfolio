@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supanat Portfolio</title>
+<meta name="claude:search" content="A physician's academic portfolio for a surgical residency application, with tabs for highlights, teaching, research and a photo gallery. Visitors browse each tab, see teaching sessions grouped by format (expand each to read the full list) and open photos in a lightbox. Clean white layout with fine rules and softly toned photos. Also called a CV, teaching dossier or residency portfolio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal applicant dossier, read quickly by surgeons and faculty
+   IDEA a clean printed dossier: white pages, fine rules, tabbed dividers, one photo-led card per piece of work
+   PICTURE a photo mosaic of the strongest work on the cover, all photos graded to one soft neutral tone
+   COLOUR white ground, near-black ink, one sober ink blue #1d4e89 for links, roles and markers
+   TYPE IBM Plex Serif for the name, IBM Plex Sans Thai for the rest
+   LAYOUT cover (name + impact figures + mosaic), tab bar, one view per category; phone stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eceef0);--soft:light-dark(#5c636c,#a4abb3);--line:light-dark(#e3e6ea,#2a2e33);--panel:light-dark(#f6f7f9,#1b1e22);--acc:light-dark(#1d4e89,#94b8e8);--acc-bg:light-dark(#edf2f9,#1c2633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc);text-underline-offset:3px}
+button{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.cover{background:var(--bg);color:var(--ink);padding-block:clamp(28px,4vw,52px) 26px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cover h1{font:600 clamp(32px,4.6vw,48px)/1.05 "IBM Plex Serif",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.cover .th{font-size:18px;color:var(--soft);margin:6px 0 14px}
+.cover .tag{font-size:17px;margin:0 0 14px;max-width:56ch}
+.cover .post{font-size:15px;color:var(--soft);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:1px solid var(--ink);padding:10px 2px 0}
+.stat b{display:block;font-size:clamp(26px,3.4vw,34px);line-height:1.1}
+.stat span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:2px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(90px,11vw,150px);gap:4px}
+.mosaic button{all:unset;cursor:pointer;overflow:hidden;border-radius:4px;position:relative}
+.mosaic button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .big{grid-row:span 2}
+.mosaic span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));line-height:1.3}
+nav.tabs{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:var(--soft);text-decoration:none;font-size:15px;padding:12px 14px;min-height:46px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a:hover,nav.tabs a:focus-visible{color:var(--ink);outline:none;background:var(--panel)}
+nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+main{padding-block:clamp(24px,3.5vw,44px) 40px}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.vhead p{margin:0;color:var(--soft);font-size:16px;max-width:62ch}
+h3{font-size:20px;line-height:1.3;margin:0}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.hcard{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.hcard .ph{all:unset;cursor:pointer;aspect-ratio:16/10;overflow:hidden;display:block;background:var(--panel)}
+.hcard .ph img{width:100%;height:100%;object-fit:cover}
+.hcard .ph:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.hcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:13px;font-weight:600;color:var(--acc)}
+.imp{margin:0;font-size:16px}
+.hcard .more{margin-top:auto;padding-top:6px;font-size:15px;font-weight:600}
+.item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:4px}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}}
+.item .d{font-weight:600;color:var(--acc);font-size:16px}
+.item .org{color:var(--soft);margin:4px 0 0;font-size:16px}
+.item .imp{margin-top:10px;padding-left:12px;border-left:3px solid var(--acc)}
+.item ul{margin:10px 0 0;padding-left:20px}
+.item li{margin:3px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.p-done{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.p-soon{background:var(--acc-bg);color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.gal button{all:unset;cursor:pointer;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:var(--panel)}
+.gal button:focus-visible{outline:3px solid var(--acc)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.gal button:hover img{transform:scale(1.04)}
+.note{font-size:14px;color:var(--soft);margin-top:6px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:15px}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
+.pending{border:1.5px dashed var(--acc);background:var(--acc-bg);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.pending b{color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.nw{white-space:nowrap}
+.role{font-weight:600;color:var(--acc)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px}}
+.sub{font-size:22px;margin:34px 0 4px}
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:640px){.fmt{grid-template-columns:1fr}}
+.fcard{border-top:1px solid var(--ink);padding:12px 2px 4px}
+.fcard b{display:block;font-size:34px;line-height:1.05;color:var(--acc)}
+.fcard h4{margin:4px 0 8px;font-size:17px}
+.fcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft);line-height:1.5}
+details.fsec{border:1px solid var(--line);border-radius:6px;margin-top:10px;padding:0 14px}
+details.fsec summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:24px}
+details.fsec summary span{font-weight:400;color:var(--soft)}
+details.fsec[open]{padding-bottom:10px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:26px;margin-top:8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:var(--line)}
+.tl .st{position:relative}
+.tl .st::before{content:"";position:absolute;top:-22px;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl .ok::before{background:var(--acc);border-color:var(--acc)}
+.tl .now::before{background:var(--acc)}
+.tl b{display:block;font-size:15px;white-space:nowrap}
+.tl span{font-size:14px;color:var(--soft);line-height:1.45;display:block}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr);padding:0 0 0 26px;gap:14px}.tl::before{left:6px;right:auto;top:0;bottom:0;width:3px;height:auto}.tl .st::before{top:3px;left:-26px}}
+.ggroup{margin-top:26px}
+.ggroup h3{font-size:18px}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:96vh;overflow:visible}
+dialog::backdrop{background:rgba(12,14,17,.92)}
+dialog img{max-height:82vh;width:auto;margin:0 auto;border-radius:6px}
+.lbbar{color:#fff;font-size:15px;margin:10px 2px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lbbar span{flex:1;min-width:12em}
+.lbbar button{background:#fff;color:#111;border:0;border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap cgrid">
+    <div>
+      <h1>Supanat Tangjairakkarndee, M.D.</h1>
+      <div class="th">นายแพทย์ศุภณัฐ ตั้งใจรักการดี</div>
+      <p class="tag">Medical doctor and physiology teaching intern, MSc in Surgical Research, applying for plastic and reconstructive surgery training.</p>
+      <p class="post">Physician Intern Year 2, Department of Physiology, Faculty of Medicine Siriraj Hospital · supanat.tan@mahidol.ac.th</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Portfolio sections"><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">Supanat Tangjairakkarndee, M.D. · Updated 3 December 2026 · Patients in operating-room photographs are blurred. Photographs and documents are shown for application review only.</div></footer>
+
+<dialog id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="lbbar"><span id="lbCap"></span><button id="lbP" aria-label="Previous photo">Previous</button><button id="lbN" aria-label="Next photo">Next</button><button id="lbX">Close</button></div></dialog>
+
+<script>
+{
+const V=[
+ {id:"highlights",name:"Highlights",desc:"The strongest work first. Open a tab for every item in that category."},
+ {id:"plastic",name:"Plastic surgery",desc:"Observerships in three plastic surgery units, and academic work on flap physiology."},
+ {id:"teaching",name:"Teaching",desc:"Physiology teaching intern since June 2026: 30 sessions across active learning, hands-on laboratory and workshop, and lecture formats, plus marking and exam development."},
+ {id:"academic",name:"Research & conferences",desc:"Research experience, research training and conferences attended."},
+ {id:"certificates",name:"Certificates",desc:"Research ethics, laboratory safety, animal use and medical education. Pending certificates are added when issued."},
+ {id:"background",name:"Education & awards",desc:"Medical degree, internship and earlier awards."},
+ {id:"gallery",name:"All photos",desc:"Every photograph in this portfolio, grouped by activity. Tap a photo to enlarge."}
+];
+const I=[
+ {cat:"plastic",rank:1,date:"Nov – Dec 2026",title:"Plastic surgery elective, Ramathibodi Hospital",status:["Current","done"],org:"Division of Plastic and Maxillofacial Surgery, Department of Surgery, Faculty of Medicine Ramathibodi Hospital, Mahidol University",imp:"Scrubbed into the operative field for a left maxillectomy with anterolateral thigh (ALT) free flap reconstruction.",li:["Case: suspected fibromyxoma of the left maxilla","30 November – 4 December and 14 – 15 December 2026","Arranged by the Department of Physiology, Siriraj"],ph:["rama1","rama2","rama3","rama5","rama6","rama4"],cap:"Left maxillectomy with ALT free flap, Ramathibodi Hospital, December 2026",note:"Patient and operative field blurred for privacy."},
+ {cat:"plastic",rank:4,date:"Aug 2026",title:"Plastic surgery elective, Lerdsin Hospital",org:"Division of Plastic Surgery, Department of Surgery, Lerdsin Hospital, Department of Medical Services",imp:"One-week observership, accepted by official letter from Lerdsin Hospital.",li:["10 – 14 August 2026"],ev:[["doc_lerdsin","Letter of acceptance (31 July 2026)"]]},
+ {cat:"plastic",rank:9,date:"2025",title:"Plastic and reconstructive surgery elective, Siriraj Hospital",org:"Department of Surgery, Faculty of Medicine Siriraj Hospital",imp:"First clinical rotation in plastic and reconstructive surgery."},
+ {cat:"plastic",rank:3,date:"23 Sep 2026",title:"Journal club: Ischemia–Reperfusion Injury in Free Flaps",org:"Department of Physiology, Faculty of Medicine Siriraj Hospital",imp:"Presented to physiology faculty: remote ischemic preconditioning in DIEP flap breast reconstruction.",li:["Critical appraisal of a human free-flap study (J Cell Mol Med, 2025)","Built a conceptual framework linking oxidative stress, apoptosis, necroptosis and inflammation"],ph:["jc_01","jc_03","jc_05"],cap:"Journal club, 23 September 2026"},
+ {cat:"teaching",rank:2,date:"Jun – Nov 2026",title:"Physiology teaching: 30 sessions, seven as intern in-charge",org:"Department of Physiology, Faculty of Medicine Siriraj Hospital",imp:"Taught medical students (SIID 246, 247, 251, 254, 343, 345, 347, 351, 355 and the Physiology in Focus elective), applied Thai traditional medicine students, secondary-school students and SiPEP workshop participants; led lesson planning and facilitator rehearsal as in-charge.",li:["Formats: 13 active learning (case-based, team-based, small-group and case discussion), 15 hands-on laboratory and workshop (including musculoskeletal ultrasound), 2 lecture and co-teaching","Each session is documented in the department's lesson plans, circulars or teaching schedule, or in Faculty of Medicine eDoc memos; rehearsals are not counted","Also marked SIID 247 written work and took part in SIPS 167 exam development meetings","Session list by format in the Teaching tab"],ph:["vs1","lung1","tbl1","vs2","lung2"],cap:"Teaching, Department of Physiology"},
+ {cat:"teaching",rank:6,date:"21 – 25 Dec 2026",title:"Basic Education Principles for New Medical Teachers",status:["Registered","soon"],org:"Siriraj Health Science Education Excellence Center (SHEE), Faculty of Medicine Siriraj Hospital",imp:"35-hour onsite course for new medical teachers, Batch 2/2026.",li:["Part 1: teaching and learning principles, teaching techniques, teaching with technology, professionalism","Part 2: assessment (MCQ, MEQ, portfolio, OSCE, long case, EPA/WPBA, standard setting) and thesis advising"],ev:[["doc_shee","Course announcement"]],pend:"Certificate issued after completing both parts onsite; to be added after 25 December 2026."},
+ {cat:"teaching",rank:13,date:"Jul – Nov 2026",title:"Assessment and exam development",org:"Department of Physiology, Faculty of Medicine Siriraj Hospital",imp:"Marked medical students' written work in SIID 247 and joined the SIPS 167 exam meetings that reviewed items against item-analysis results.",li:["SIID 247: two marked assignments for Laboratory 9 (student groups 41 – 45), with written marking criteria","SIPS 167: two exam meetings, invited as a facilitator of the sessions under review","Full list in the table below"]},
+ {cat:"academic",rank:5,date:"2026 – present",title:"Artificial Intelligence Development of Nailfold Videocapillaroscopy",org:"Co-investigator · Principal investigator: Assoc. Prof. Dr. Wattana Watanapa, Department of Physiology, Siriraj",imp:"Protocol prepared for Siriraj Institutional Review Board submission."},
+ {cat:"academic",rank:8,date:"2026",title:"Research training, MSc in Surgical Research",org:"Faculty of Medicine Siriraj Hospital, Mahidol University (graduate courses taken for credit)",imp:"Research methods, statistics, applied anatomy, applied physiology and pathophysiology of surgical conditions.",li:["Critical appraisal: tranexamic acid in reduction mammaplasty","Report: ischemia–reperfusion injury in free flaps"]},
+ {cat:"academic",rank:12,date:"2020",title:"The Effects of Anticancer Drugs on Motility of Cholangiocarcinoma Cell Lines",org:"Research participant, Faculty of Medicine Siriraj Hospital",imp:"Early laboratory research experience."},
+ {cat:"academic",rank:7,date:"30 Sep – 2 Oct 2026",title:"AsiaPATH 2026: 1st Asian Professional Association for Transgender Health Conference",org:"The Berkeley Hotel Pratunam, Bangkok",imp:"Attended, in line with research interest in gender-affirming surgery.",ph:["asiapath_01","asiapath_02"],cap:"AsiaPATH 2026, Bangkok"},
+ {cat:"academic",rank:10,date:"6 – 7 Aug 2026",title:"109th Anniversary Siriraj Surgery Academic Conference",org:"Department of Surgery, Faculty of Medicine Siriraj Hospital",imp:"Global Surgery 2026: Excellence, Equity and Academic Collaboration."},
+ {cat:"academic",rank:20,date:"2023",title:"Research Camp, The Society of Medical Students of Thailand",org:"",imp:""},
+ {cat:"certificates",rank:11,date:"17 – 18 Dec 2026",title:"Training in Laboratory Animal Use",status:["Scheduled","soon"],org:"Mahidol University Institutional Animal Care and Use Committee (MU-IACUC), organised by the National Laboratory Animal Center, Mahidol University",imp:"Required for animal research in plastic surgery models.",pend:"Certificate to be added after 18 December 2026."},
+ {cat:"certificates",rank:21,date:"21 – 25 Dec 2026",title:"Basic Education Principles for New Medical Teachers (SHEE)",status:["Registered","soon"],org:"See the Teaching tab",imp:"",pend:"Certificate to be added after 25 December 2026."},
+ {cat:"certificates",rank:22,date:"24 Jul 2026",title:"LabPass (TH): Laboratory safety",org:"Mahidol University, MUx",imp:"",ev:[["cert_labpass","Certificate"]]},
+ {cat:"certificates",rank:23,date:"26 Feb 2024",title:"CITI Program: Human Subjects Research, Biomedical Researchers (Basic)",org:"Mahidol University · valid until 26 February 2028",imp:"",ev:[["cert_citi","Certificate"]]},
+ {cat:"background",rank:30,date:"2026 – present",title:"Physician Internship Year 2",org:"Department of Physiology, Faculty of Medicine Siriraj Hospital, Mahidol University",imp:""},
+ {cat:"background",rank:31,date:"2025 – 2026",title:"Physician Internship Year 1",org:"Pranangklao Hospital, Nonthaburi (Siriraj internship program)",imp:"",li:["Electives: Anesthesiology and Plastic and Reconstructive Surgery, Siriraj Hospital (2025); General Surgery, Khon Kaen Hospital (2024)"]},
+ {cat:"background",rank:32,date:"2019 – 2024",title:"Doctor of Medicine (M.D.), Second-Class Honors",org:"Faculty of Medicine Siriraj Hospital, Mahidol University",imp:""},
+ {cat:"background",rank:33,date:"2016 – 2018",title:"Mahidol Wittayanusorn School",org:"Nakhon Pathom",imp:""},
+ {cat:"background",rank:34,date:"Jan 2019",title:"Best Presentation and Popular Vote (poster), TISF 2019",org:"Thailand International Science Fair, presented before HRH Princess Maha Chakri Sirindhorn",imp:""},
+ {cat:"background",rank:35,date:"Jul 2018",title:"2nd Prize, Popular Vote for Poster Presentation",org:"Global Link Singapore 2018",imp:""},
+ {cat:"background",rank:36,date:"May 2018",title:"First-Degree Diploma, Kolmogorov Readings",org:"18th Science Conference of Students, Russia",imp:""},
+ {cat:"background",rank:37,date:"Interests",title:"Gelato and pastry",org:"Owner of YourPlate.bkk; makes the products and runs the business",imp:""}
+];
+const T=[
+ ["22 Jun 2026","SIPS 167 Measure Vital Signs Like a Pro: A Beginner's Guide (round 1)","Secondary-school students","Laboratory","Facilitator",["vs1","vs2"]],
+ ["25 Jun 2026","SIID 355 Metabolic syndrome","Medical students, year 3","Teaching session","Co-teacher"],
+ ["8 Jul 2026","SIID 355 Case discussion of pituitary and adrenal gland diseases","Medical students, year 3","Group activity","Facilitator"],
+ ["4 – 6 Aug 2026","SiPEP physiology workshop, topic 1: Vision (three days)","Workshop participants","Workshop","Facilitator"],
+ ["17 Aug 2026","SIPS 167 Measure Vital Signs Like a Pro (round 3)","Secondary-school students","Laboratory","Facilitator"],
+ ["17 Aug 2026","SIPS 167 The Power of Breath: Understanding Lung Mechanics (round 3)","Secondary-school students","Laboratory","Facilitator",["lung1","lung2"]],
+ ["21 Aug 2026","SIID 343 Principle of urinalysis","Medical students, year 3","Laboratory","Facilitator"],
+ ["27 Aug 2026","SIID 254 Basic clinical investigation of vision","Medical students, year 2","Laboratory","Facilitator"],
+ ["28 Aug 2026","SIID 254 Basic clinical investigations of hearing and vestibular function","Medical students, year 2","Laboratory","Intern in-charge 2"],
+ ["1 Sep 2026","SIPS 271 Physiology in Focus: fundamental properties of nerve","Medical students, years 2–3","Laboratory","Facilitator"],
+ ["8 Sep 2026","SIPS 271 Physiology in Focus: EEG and the state of mind","Medical students, years 2–3","Laboratory","Facilitator"],
+ ["10 Sep 2026","SIID 347 Integration of cardiovascular disorders: heart failure 1","Medical students, year 3","Group activity","Facilitator"],
+ ["22 Sep 2026","SIID 351 Lung inflammation","Medical students, year 3","Small group","Facilitator"],
+ ["25 Sep 2026","SIID 246 Ultrasonography study of the musculoskeletal system","Medical students, year 2","Laboratory","Teaching assistant"],
+ ["25 Sep 2026","SIID 351 Respiratory cases group activity 2: acute dyspnea with no fever","Medical students, year 3","Group activity","Intern in-charge 2"],
+ ["1 Oct 2026","SIID 351 Traumatic and mechanical disorders of the respiratory system","Medical students, year 3","Case-based learning","Facilitator"],
+ ["15 Oct 2026","SIPS 167 Who's Got More Muscle? EMG, and Fast and Furious: nerve conduction (round 4)","Secondary-school students","Laboratory","Facilitator"],
+ ["19 Oct 2026","SIPS 167 Measure Vital Signs Like a Pro (round 4)","Secondary-school students","Laboratory","Facilitator"],
+ ["20 Oct 2026","SIID 247 ECG 1: origin, how to measure and interpret","Medical students, year 2","Laboratory","Facilitator"],
+ ["3 Nov 2026","SIPS 271 Physiology in Focus: ECG, Miss lead and Misleading","Medical students, years 2–3","Laboratory","Facilitator"],
+ ["6 Nov 2026","SIID 251 Mechanics of breathing: respiratory models","Medical students, year 2","Small group","Facilitator"],
+ ["10 Nov 2026","SIPS 271 Physiology in Focus: pulmonary function with spirometry","Medical students, years 2–3","Laboratory","Intern in-charge 2"],
+ ["12 Nov 2026","ศรพท 210 Applied Physiology in Thai Traditional Medicine 5: respiratory system","Applied Thai traditional medicine students, year 2","Lecture","Intern in-charge 1"],
+ ["12 Nov 2026","SIID 251 Integrated roles of body systems in gas exchange and transport","Medical students, year 2","Small group","Facilitator"],
+ ["16 Nov 2026","SIID 247 Clinical application 2: heart–lung interaction (cardiac tamponade)","Medical students, year 2","Team-based learning","Facilitator"],
+ ["17 Nov 2026","SIID 251 Problem-solving respiratory science","Medical students, year 2","Case-based learning","Intern in-charge 2"],
+ ["18 Nov 2026","SIID 251 Integrated body responses to extreme environments","Medical students, year 2","Case-based learning","Intern in-charge 2"],
+ ["18 Nov 2026","SIID 251 Team-based learning session","Medical students, year 2","Team-based learning","Facilitator",["tbl1"]],
+ ["20 Nov 2026","SIID 251 Clinical integration of respiratory science","Medical students, year 2","Case-based learning","Intern in-charge 2"],
+ ["26 Nov 2026","SIID 345 Clinical approach of skin diseases 1","Medical students, year 3","Group activity","Facilitator"]
+];
+const PH=k=>T.find(r=>r[5]&&r[5][0]===k)[5];
+const A=[
+ ["6 Jul 2026","SIPS 167 exam meeting after cohort 1","Exam meeting","Participant (session facilitator)"],
+ ["30 Sep 2026","SIPS 167 exam development meeting 2: item analysis of cohorts 1 – 3, revision for cohort 5","Exam meeting","Participant (session facilitator)"],
+ ["Nov 2026","SIID 247 checkpoint, myocardial ischemia 2 (Laboratory 9): individual and group work, groups 41 – 45","Marking","Marker"],
+ ["Nov 2026","SIID 247 clinical application 1, case-based learning (Laboratory 9): sections 1 – 2 and post-learning assignment, groups 41 – 45","Marking","Marker"]
+];
+const NEXT=["9, 16, 23 Feb 2027","SIPS 271 Research Experience in Physiology Laboratory I – III","Medical students","Laboratory","Intern in-charge 1 (scheduled)"];
+const TL=[["ok","Jun – Nov 2026","30 physiology teaching sessions (13 active learning, 15 hands-on, 2 lecture), verified from lesson plans and faculty memos"],["now","30 Nov – 15 Dec","Plastic surgery elective, Ramathibodi: maxillectomy with ALT free flap"],["","17 – 18 Dec","Laboratory animal use training"],["","21 – 25 Dec","SHEE course for new medical teachers"],["","Feb 2027","Research Experience in Physiology Lab I – III"],["","16 Jun 2027","Research progress report, departmental academic session"]];
+const CAPS={vs:"SIPS 167 vital signs laboratory, 22 June 2026",lung:"SIPS 167 lung mechanics laboratory, 17 August 2026",tbl:"SIID 251 team-based learning, 18 November 2026"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const full=n=>"img/"+n+".jpg",thumb=n=>"img/t/"+n+".jpg";
+const capOf=(n,fb)=>{const k=n.replace(/\d+$/,"");return CAPS[k]||fb||""};
+let group=[],gi=0;
+const gal=(list,cap)=>`<div class="gal">${list.map(n=>`<button data-g="${esc(list.join(","))}" data-n="${esc(n)}" data-c="${esc(capOf(n,cap))}" aria-label="${esc(capOf(n,cap))}"><img src="${thumb(n)}" alt="${esc(capOf(n,cap))}" loading="lazy"></button>`).join("")}</div>`;
+const pill=s=>s?`<span class="pill p-${s[1]}">${esc(s[0])}</span>`:"";
+const ev=e=>e?`<div class="ev">${e.map(([n,c])=>`<button class="btn" data-g="${n}" data-n="${n}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:"";
+const item=x=>`<article class="item"><div class="d">${esc(x.date)}</div><div><h3>${esc(x.title)}${pill(x.status)}</h3>${x.org?`<p class="org">${esc(x.org)}</p>`:""}${x.imp?`<p class="imp">${esc(x.imp)}</p>`:""}${x.li?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${x.ph?gal(x.ph,x.cap):""}${x.note?`<div class="note">${esc(x.note)}</div>`:""}${ev(x.ev)}${x.pend?`<div class="pending"><b>Certificate pending.</b> ${esc(x.pend)}</div>`:""}</div></article>`;
+const vname=id=>V.find(v=>v.id===id).name;
+const teachRows=rows=>rows.map(r=>`<tr><td class="nw">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="role">${esc(r[4])}</td></tr>`).join("");
+const FMT=[
+ ["Active learning",[["Case-based learning",r=>r[3]==="Case-based learning"],["Team-based learning",r=>r[3]==="Team-based learning"],["Small-group teaching",r=>r[3]==="Small group"],["Group activity / case discussion",r=>r[3]==="Group activity"]]],
+ ["Hands-on laboratory and workshop",[["Laboratory, medical students",r=>r[3]==="Laboratory"&&/^Medical/.test(r[2])],["Laboratory, secondary-school students",r=>r[3]==="Laboratory"&&/^Secondary/.test(r[2])],["Three-day physiology workshop",r=>r[3]==="Workshop"]]],
+ ["Lecture and co-teaching",[["Lecture",r=>r[3]==="Lecture"],["Co-taught session with faculty",r=>r[3]==="Teaching session"]]]];
+const inF=(f,r)=>f[1].some(([,p])=>p(r));
+const head=`<thead><tr><th>Date</th><th>Course and session</th><th>Learners</th><th>Format</th><th>Role</th></tr></thead>`;
+function render(id){
+  const v=V.find(x=>x.id===id)||V[0];
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v.id?"page":"false"));
+  let h=`<div class="vhead"><h2>${esc(v.name)}</h2><p>${esc(v.desc)}</p></div>`;
+  if(v.id==="highlights"){
+    const top=I.filter(x=>x.rank<=8).sort((a,b)=>a.rank-b.rank);
+    h+=`<div class="hl">${top.map(x=>{const p=(x.ph||[])[0]||(x.ev||[[]])[0][0];return `<div class="hcard">${p?`<button class="ph" data-g="${esc((x.ph||[p]).join(","))}" data-n="${p}" data-c="${esc(capOf(p,x.cap||x.title))}" aria-label="${esc(x.title)}"><img src="${thumb(p)}" alt="${esc(x.title)}"></button>`:""}<div class="bd"><div class="cat">${esc(vname(x.cat))} · ${esc(x.date)}</div><h3>${esc(x.title)}${pill(x.status)}</h3><p class="imp">${esc(x.imp)}</p><a class="more" href="#${x.cat}">Open ${esc(vname(x.cat))}</a></div></div>`}).join("")}</div>`;
+    h+=`<h3 class="sub">Timeline</h3><div class="tl">${TL.map(([s,w,t])=>`<div class="st ${s}"><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
+  }else if(v.id==="gallery"){
+    const groups=[["Ramathibodi plastic surgery elective",I[0].ph,I[0].cap],["SIPS 167 lung mechanics laboratory",PH("lung1")],["SIPS 167 vital signs laboratory",PH("vs1")],["SIID 251 team-based learning",PH("tbl1")],["Journal club: free flaps",I[3].ph,I[3].cap],["AsiaPATH 2026",I[9].ph,I[9].cap],["Documents and certificates",["doc_lerdsin","doc_shee","cert_citi","cert_labpass"],"Document"]];
+    h+=groups.map(([t,l,c])=>`<div class="ggroup"><h3>${esc(t)} <span class="note">${l.length} photos</span></h3>${gal(l,c||t)}</div>`).join("");
+  }else{
+    const list=I.filter(x=>x.cat===v.id).sort((a,b)=>a.rank-b.rank);
+    if(v.id==="teaching"){
+      h+=list.map(item).join("");
+      h+=`<h3 class="sub">Sessions taught, by teaching format</h3><div class="fmt">${FMT.map(f=>{const R=T.filter(r=>inF(f,r));return `<div class="fcard"><b>${R.length}</b><h4>${esc(f[0])}</h4><ul>${f[1].map(([l,p])=>[l,R.filter(p).length]).filter(x=>x[1]).map(([l,n])=>`<li>${esc(l)}: ${n}</li>`).join("")}</ul></div>`}).join("")}</div>${FMT.map(f=>{const R=T.filter(r=>inF(f,r));return `<details class="fsec"><summary>${esc(f[0])} <span>· ${R.length} sessions</span></summary><div class="scroll"><table class="stack">${head}<tbody>${teachRows(R)}${inF(f,NEXT)?teachRows([NEXT]):""}</tbody></table></div></details>`}).join("")}<p class="note">${T.length} sessions, June – November 2026; open a format to see each session. Each is documented in the Department of Physiology's lesson plans, weekly circulars or teaching schedule, or in Faculty of Medicine eDoc memos; rehearsals are not counted.</p>`;
+      h+=`<h3 class="sub">Assessment and exam development</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Activity</th><th>Type</th><th>Role</th></tr></thead><tbody>${A.map(r=>`<tr><td class="nw">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="role">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div><p class="note">From course emails and the marking records. Student names and marks are not shown.</p>`;
+      h+=T.filter(r=>r[5]).map(r=>`<div class="ggroup"><h3>${esc(r[0])} · ${esc(r[1])}</h3>${gal(r[5])}</div>`).join("");
+    }else h+=list.map(item).join("");
+  }
+  const el=document.getElementById("view");el.innerHTML=h;
+  el.querySelectorAll(".stack").forEach(t=>{const L=[...t.querySelectorAll("th")].map(th=>th.textContent);t.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=L[i]))});
+}
+document.getElementById("tabs").innerHTML=V.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.name)}</a>`).join("");
+const inCharge=T.filter(r=>/in-charge/.test(r[4])).length;
+const groupsN=new Set(T.map(r=>r[2].replace(/, years? .*$/,""))).size;
+const photosN=new Set([...I.flatMap(x=>x.ph||[]),...T.flatMap(r=>r[5]||[])]).size;
+document.getElementById("stats").innerHTML=[[T.length,"teaching sessions delivered"],[inCharge,"sessions as intern in-charge"],[3,"plastic surgery units observed"],[groupsN,"learner groups taught"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+const M=[["rama1","Maxillectomy with ALT free flap, Ramathibodi, Dec 2026","big"],["lung1","Teaching lung mechanics, Aug 2026"],["jc_01","Journal club on free flaps, Sep 2026"],["tbl1","Team-based learning, Nov 2026"],["vs2","Vital signs laboratory, Jun 2026"]];
+document.getElementById("mosaic").innerHTML=M.map(([n,c,k])=>`<button class="${k||""}" data-g="${M.map(m=>m[0]).join(",")}" data-n="${n}" data-c="${esc(c)}" aria-label="${esc(c)}"><img src="${thumb(n)}" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join("");
+const lb=document.getElementById("lb"),li=document.getElementById("lbImg"),lc=document.getElementById("lbCap");
+let caps={};
+function show(){const n=group[gi];li.src=full(n);li.alt=caps[n]||"";lc.textContent=(caps[n]||"")+(group.length>1?`  (${gi+1} of ${group.length})`:"");document.getElementById("lbP").hidden=document.getElementById("lbN").hidden=group.length<2}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;group=(b.dataset.g||b.dataset.n).split(",");gi=Math.max(0,group.indexOf(b.dataset.n));caps={};group.forEach(n=>caps[n]=capOf(n,b.dataset.c));caps[b.dataset.n]=b.dataset.c;show();if(lb.showModal&&!lb.open)lb.showModal()});
+document.getElementById("lbX").onclick=()=>lb.close();
+document.getElementById("lbP").onclick=()=>{gi=(gi-1+group.length)%group.length;show()};
+document.getElementById("lbN").onclick=()=>{gi=(gi+1)%group.length;show()};
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+document.addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")document.getElementById("lbP").click();if(e.key==="ArrowRight")document.getElementById("lbN").click()});
+const route=()=>{render((location.hash||"#highlights").slice(1));};
+window.addEventListener("hashchange",()=>{route();document.getElementById("tabs").scrollIntoView({block:"start"})});
+route();
+}
+</script>
+</body>
+</html>
