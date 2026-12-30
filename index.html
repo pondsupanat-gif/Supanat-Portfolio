@@ -138,7 +138,7 @@ dialog img{max-height:82vh;width:auto;margin:0 auto;border-radius:6px}
 </header>
 <nav class="tabs" aria-label="Portfolio sections"><div class="wrap" id="tabs"></div></nav>
 <main><div class="wrap" id="view"></div></main>
-<footer><div class="wrap">Supanat Tangjairakkarndee, M.D. · Updated 29 December 2026 · Patients in operating-room photographs are blurred. Photographs and documents are shown for application review only.</div></footer>
+<footer><div class="wrap">Supanat Tangjairakkarndee, M.D. · Updated 30 December 2026 · Patients in operating-room photographs are blurred. Photographs and documents are shown for application review only.</div></footer>
 
 <dialog id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="lbbar"><span id="lbCap"></span><button id="lbP" aria-label="Previous photo">Previous</button><button id="lbN" aria-label="Next photo">Next</button><button id="lbX">Close</button></div></dialog>
 
@@ -167,7 +167,7 @@ const I=[
  {cat:"academic",rank:7,date:"30 Sep – 2 Oct 2026",title:"AsiaPATH 2026: 1st Asian Professional Association for Transgender Health Conference",org:"The Berkeley Hotel Pratunam, Bangkok",imp:"Attended, in line with research interest in gender-affirming surgery.",ph:["asiapath_01","asiapath_02"],cap:"AsiaPATH 2026, Bangkok"},
  {cat:"academic",rank:10,date:"6 – 7 Aug 2026",title:"109th Anniversary Siriraj Surgery Academic Conference",org:"Department of Surgery, Faculty of Medicine Siriraj Hospital",imp:"Global Surgery 2026: Excellence, Equity and Academic Collaboration."},
  {cat:"academic",rank:20,date:"2023",title:"Research Camp, The Society of Medical Students of Thailand",org:"",imp:""},
- {cat:"certificates",rank:11,date:"17 – 18 Dec 2026",title:"Workshop on the Use of Laboratory Animals",org:"National Laboratory Animal Center, Mahidol University",imp:"Required for animal research in plastic surgery models.",ev:[["cert_animal","Certificate"]]},
+ {cat:"certificates",rank:11,date:"17 – 18 Dec 2026",title:"Workshop on the Use of Laboratory Animals",org:"National Laboratory Animal Center, Mahidol University",imp:"Required for animal research in plastic surgery models.",ph:["animal2","animal1","animal3"],cap:"Workshop on the Use of Laboratory Animals, 18 December 2026",ev:[["cert_animal","Certificate"]]},
  {cat:"certificates",rank:21,date:"21 – 25 Dec 2026",title:"Basic Education Principles for New Medical Teachers (SHEE)",org:"Siriraj Health Science Education Excellence Center (SHEE), Faculty of Medicine Siriraj Hospital",imp:"35 hours: teaching techniques (Part 1) and assessment (Part 2).",ev:[["cert_shee1","Certificate, Part 1"],["cert_shee2","Certificate, Part 2"]]},
  {cat:"certificates",rank:22,date:"24 Jul 2026",title:"LabPass (TH): Laboratory safety",org:"Mahidol University, MUx",imp:"",ev:[["cert_labpass","Certificate"]]},
  {cat:"certificates",rank:23,date:"26 Feb 2024",title:"CITI Program: Human Subjects Research, Biomedical Researchers (Basic)",org:"Mahidol University · valid until 26 February 2028",imp:"",ev:[["cert_citi","Certificate"]]},
@@ -247,7 +247,7 @@ function render(id){
     h+=`<div class="hl">${top.map(x=>{const p=(x.ph||[])[0]||(x.ev||[[]])[0][0];return `<div class="hcard">${p?`<button class="ph" data-g="${esc((x.ph||[p]).join(","))}" data-n="${p}" data-c="${esc(capOf(p,x.cap||x.title))}" aria-label="${esc(x.title)}"><img src="${thumb(p)}" alt="${esc(x.title)}"></button>`:""}<div class="bd"><div class="cat">${esc(vname(x.cat))} · ${esc(x.date)}</div><h3>${esc(x.title)}${pill(x.status)}</h3><p class="imp">${esc(x.imp)}</p><a class="more" href="#${x.cat}">Open ${esc(vname(x.cat))}</a></div></div>`}).join("")}</div>`;
     h+=`<h3 class="sub">Timeline</h3><div class="tl">${TL.map(([s,w,t])=>`<div class="st ${s}"><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
   }else if(v.id==="gallery"){
-    const groups=[["Ramathibodi plastic surgery elective",I[0].ph,I[0].cap],["SIPS 167 lung mechanics laboratory",PH("lung1")],["SIPS 167 vital signs laboratory",PH("vs1")],["SIID 251 team-based learning",PH("tbl1")],["Journal club: free flaps",I[3].ph,I[3].cap],["AsiaPATH 2026",I[9].ph,I[9].cap],["Documents and certificates",["doc_lerdsin","cert_shee1","cert_shee2","doc_shee","cert_citi","cert_animal","cert_labpass"],"Document"]];
+    const groups=[["Ramathibodi plastic surgery elective",I[0].ph,I[0].cap],["SIPS 167 lung mechanics laboratory",PH("lung1")],["SIPS 167 vital signs laboratory",PH("vs1")],["SIID 251 team-based learning",PH("tbl1")],["Journal club: free flaps",I[3].ph,I[3].cap],["AsiaPATH 2026",...(x=>[x.ph,x.cap])(I.find(x=>(x.ph||[])[0]==="asiapath_01"))],["Laboratory animal workshop",["animal2","animal1","animal3"],"Workshop on the Use of Laboratory Animals, 18 December 2026"],["Documents and certificates",["doc_lerdsin","cert_shee1","cert_shee2","doc_shee","cert_citi","cert_animal","cert_labpass"],"Document"]];
     h+=groups.map(([t,l,c])=>`<div class="ggroup"><h3>${esc(t)} <span class="note">${l.length} photos</span></h3>${gal(l,c||t)}</div>`).join("");
   }else{
     const list=I.filter(x=>x.cat===v.id).sort((a,b)=>a.rank-b.rank);
